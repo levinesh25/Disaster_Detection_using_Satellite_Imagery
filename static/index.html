@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛰️ Disaster Detection System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1>🛰️ Disaster Detection System - Google Cloud Vision Powered</h1>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-tab active" onclick="switchTab('dashboard')">📊 Dashboard</div>
+        <div class="nav-tab" onclick="switchTab('upload')">📤 Image Analysis</div>
+        <div class="nav-tab" onclick="switchTab('historical')">📈 Historical Data</div>
+    </nav>
+
+    <div class="container">
+        <!-- Dashboard Tab -->
+        <div id="dashboard-tab" class="tab-content active">
+            <h2 class="card-title">Disaster Detection Dashboard</h2>
+            
+            <div class="stats-grid" id="stats-grid">
+                <div class="stat-card blue">
+                    <div class="stat-label">Total Images Analyzed</div>
+                    <div class="stat-value" id="stat-images">0</div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-label">Disasters Detected</div>
+                    <div class="stat-value" id="stat-disasters">0</div>
+                </div>
+                <div class="stat-card yellow">
+                    <div class="stat-label">Recent Analyses</div>
+                    <div class="stat-value" id="stat-analyses">0</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-label">Avg Confidence</div>
+                    <div class="stat-value" id="stat-confidence">0%</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Recent Detections</h3>
+                <div id="recent-results"></div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Disaster Type Breakdown</h3>
+                <div id="disaster-breakdown"></div>
+            </div>
+        </div>
+
+        <!-- Upload Tab -->
+        <div id="upload-tab" class="tab-content">
+            <h2 class="card-title">Upload Satellite Image</h2>
+            
+            <div class="card">
+                <div class="upload-area" onclick="document.getElementById('file-input').click()">
+                    <div class="upload-icon">📷</div>
+                    <div style="font-weight: 600; margin-bottom: 0.5rem;">
+                        Upload satellite image for disaster analysis
+                    </div>
+                    <div style="font-size: 0.875rem; color: #6b7280;">
+                        PNG, JPG, GIF up to 10MB - Powered by Google Cloud Vision
+                    </div>
+                    <input type="file" id="file-input" accept="image/*" style="display: none;" onchange="handleFileUpload(event)">
+                </div>
+
+                <div id="loading-indicator" class="loading hidden">
+                    <div class="spinner"></div>
+                    <div style="margin-top: 1rem;">Analyzing with Google Cloud Vision API...</div>
+                </div>
+
+                <div id="upload-success" class="info-box hidden">
+                    <strong>✅ Image Uploaded Successfully</strong>
+                    <div id="upload-details"></div>
+                </div>
+
+                <div id="analysis-result" class="hidden"></div>
+            </div>
+        </div>
+
+        <!-- Historical Tab -->
+        <div id="historical-tab" class="tab-content">
+            <h2 class="card-title">Historical Analysis</h2>
+            
+            <div class="card">
+                <h3 class="card-title">Create Historical Analysis</h3>
+                <form onsubmit="createHistoricalAnalysis(event)">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Region *</label>
+                            <input type="text" class="form-input" id="region" placeholder="e.g., California" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Disaster Type</label>
+                            <select class="form-select" id="disaster-type">
+                                <option value="all">All Disasters</option>
+                                <option value="flood">Flood</option>
+                                <option value="wildfire">Wildfire</option>
+                                <option value="landslide">Landslide</option>
+                                <option value="normal">Normal</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Start Date *</label>
+                            <input type="date" class="form-input" id="start-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">End Date *</label>
+                            <input type="date" class="form-input" id="end-date" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="create-analysis-btn">Create Analysis</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Recent Historical Analyses</h3>
+                <div id="historical-analyses"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
